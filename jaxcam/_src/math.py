@@ -54,7 +54,7 @@ def matmul(a: npt.ArrayLike, b: npt.ArrayLike) -> npt.ArrayLike:
   if xnp is jnp:
     return jnp.matmul(a, b, precision=jax.lax.Precision.HIGHEST)  # pyrefly: ignore[bad-argument-type]
   elif xnp is onp:
-    return onp.matmul(a, b)
+    return onp.matmul(a, b)  # pyrefly: ignore[no-matching-overload]
   else:
     raise ValueError(f'Unsupported numpy-like module: {xnp}')
 
